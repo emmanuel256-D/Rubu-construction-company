@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Welding from '../images/welding.jpeg'
+import ChristmasGreeting from '../images/rubu xmas2.png'
 
 const features = [
   {
@@ -57,6 +58,17 @@ const services = [
 export default function Home() {
   return (
     <main className="overflow-hidden bg-white text-slate-900">
+      <section className="holiday-greeting relative overflow-hidden bg-emerald-950 px-5 py-8 sm:px-10 sm:py-12" aria-label="Christmas greeting from Rubu Construction">
+        <div className="pointer-events-none absolute inset-0 holiday-sparkles" aria-hidden="true" />
+        <div className="relative mx-auto max-w-5xl">
+          <img
+            src={ChristmasGreeting}
+            alt="Merry Christmas and Happy New Year. Wishing you a season full of light and laughter for you and your family, from the Rubu Construction Team."
+            className="holiday-card mx-auto block w-full rounded-2xl shadow-2xl"
+            fetchPriority="high"
+          />
+        </div>
+      </section>
       
       <section className="relative flex min-h-[650px] items-center bg-slate-950">
         <img
