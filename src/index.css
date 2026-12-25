@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 
 .holiday-card {
+  max-width: 52rem;
   animation: holiday-arrive 900ms ease-out both, holiday-float 6s ease-in-out 900ms infinite;
   transform-origin: center;
 }

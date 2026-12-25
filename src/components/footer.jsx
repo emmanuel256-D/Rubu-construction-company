@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import CompanyLogo from "../images/logo 3.jpeg";
 
 export default function Footer() {
   return (
@@ -6,15 +7,11 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div>
           <Link to="/" className="inline-flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-amber-500 text-xl font-black text-slate-950">
-              R
-            </span>
-            <span>
-              <span className="block text-lg font-extrabold">RUBU</span>
-              <span className="block text-xs text-slate-400">
-                Construction Company Limited
-              </span>
-            </span>
+            <img
+              src={CompanyLogo}
+              alt="Rubu Construction — Building ideas to reality"
+              className="h-16 w-36 rounded-md bg-white object-cover object-center shadow-sm"
+            />
           </Link>
 
           <p className="mt-5 max-w-xs leading-7 text-slate-400">

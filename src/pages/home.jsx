@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import Welding from '../images/welding.jpeg'
 import ChristmasGreeting from '../images/rubu xmas2.png'
 
 const features = [
@@ -58,15 +57,27 @@ const services = [
 export default function Home() {
   return (
     <main className="overflow-hidden bg-white text-slate-900">
-      <section className="holiday-greeting relative overflow-hidden bg-emerald-950 px-5 py-8 sm:px-10 sm:py-12" aria-label="Christmas greeting from Rubu Construction">
+      <section className="holiday-greeting relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 px-5 py-12 sm:px-10 sm:py-16" aria-labelledby="holiday-title">
         <div className="pointer-events-none absolute inset-0 holiday-sparkles" aria-hidden="true" />
-        <div className="relative mx-auto max-w-5xl">
+        <div className="relative mx-auto max-w-5xl text-center">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.28em] text-amber-300 sm:text-sm">
+            Season's Greetings
+          </p>
+          <h2 id="holiday-title" className="mb-8 text-3xl font-black tracking-tight text-white sm:mb-10 sm:text-4xl">
+            Merry Christmas <span className="text-amber-300">&amp;</span> Happy New Year
+          </h2>
           <img
             src={ChristmasGreeting}
-            alt="Merry Christmas and Happy New Year. Wishing you a season full of light and laughter for you and your family, from the Rubu Construction Team."
-            className="holiday-card mx-auto block w-full rounded-2xl shadow-2xl"
+            alt="A Christmas card with festive lights and ornaments, wishing you a season full of light and laughter, from the Rubu Construction Team."
+            className="holiday-card mx-auto block w-full rounded-2xl border-4 border-white/90 shadow-2xl ring-1 ring-amber-300/50"
             fetchPriority="high"
           />
+          <p className="mx-auto mt-7 max-w-2xl text-base leading-7 text-emerald-50 sm:text-lg sm:leading-8">
+            Thank you for trusting Rubu Construction. Wishing you and your loved ones a joyful Christmas and a bright New Year.
+          </p>
+          <p className="mt-4 text-sm font-semibold tracking-wide text-amber-300">
+            With warm wishes, the Rubu Construction Team
+          </p>
         </div>
       </section>
       
