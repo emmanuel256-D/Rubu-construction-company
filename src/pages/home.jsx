@@ -1,5 +1,10 @@
 import { Link } from "react-router-dom";
 import ChristmasGreeting from '../images/rubu xmas2.png'
+import HeroPhoto from "../images/20.jpeg";
+import AboutPhoto from "../images/17.jpeg";
+import CompletedHome from "../images/24.jpeg";
+import WeldingPhoto from "../images/welding.jpeg";
+import CommercialSite from "../images/construct.jpg";
 
 const features = [
   {
@@ -29,28 +34,25 @@ const services = [
     number: "01",
     title: "Residential Construction",
     text: "From family homes to modern luxury residences, we help turn building plans into reality.",
-    image:
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=85",
+    image: CompletedHome,
   },
   {
     number: "02",
     title: "Commercial Buildings",
     text: "Functional, durable spaces designed around business needs and long-term value.",
-    image:
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85",
+    image: CommercialSite,
   },
   {
     number: "03",
     title: "Renovations & Remodeling",
     text: "Upgrade existing spaces with practical improvements and a fresh, modern finish.",
-    image:
-      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=85",
+    image: AboutPhoto,
   },
   {
   number: "04",
   title: "Welding Services",
   text: "Strong, durable welding and custom metal fabrication for gates, grills, steel structures, and other metalwork.",
-  image: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80"
+  image: WeldingPhoto,
 },
 ];
 
@@ -83,9 +85,12 @@ export default function Home() {
       
       <section className="relative flex min-h-[650px] items-center bg-slate-950">
         <img
-          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=90"
-          alt="Modern residential architecture"
+          src={HeroPhoto}
+          alt="Rubu Construction residential building under construction, with timber roof framing"
           className="absolute inset-0 h-full w-full object-cover"
+          fetchPriority="high"
+          width="1600"
+          height="900"
         />
         
 
@@ -167,10 +172,12 @@ export default function Home() {
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 sm:px-10 lg:grid-cols-2 lg:px-12 lg:py-28">
         <div className="relative">
           <img
-            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1100&q=85"
+            src={AboutPhoto}
             alt="Construction professionals working on a building project"
             className="h-[430px] w-full rounded-xl object-cover shadow-xl sm:h-[520px]"
             loading="lazy"
+            width="960"
+            height="1280"
           />
 
           <div className="absolute -bottom-5 right-4 max-w-xs rounded-lg border-l-4 border-amber-400 bg-slate-950 p-5 text-white shadow-xl sm:-right-5">
@@ -250,6 +257,8 @@ export default function Home() {
                     alt={service.title}
                     loading="lazy"
                     className="h-64 w-full object-cover transition duration-500 group-hover:scale-105"
+                    width="1280"
+                    height="720"
                   />
                   <span className="absolute bottom-0 left-0 bg-amber-400 px-5 py-3 text-lg font-black text-slate-950">
                     {service.number}
