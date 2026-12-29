@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import HomeProgress from "../images/20.jpeg";
 import HomeExterior from "../images/24.jpeg";
-import JosphatPortrait from "../images/30.jpeg";
+import JosphatPortrait from "../images/34.jpg";
+
 
 const values = [
   {
@@ -156,10 +157,10 @@ export default function About() {
                 </p>
               </div>
               <h3 className="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
-                Engineer Josphat Komen
+                C.P.M Joseph Komen
               </h3>
               <p className="mt-3 text-sm font-semibold uppercase tracking-[0.16em] text-slate-300 sm:text-base">
-                Engineer &amp; Architect
+                Director &amp; Architect
               </p>
 
               <blockquote className="relative mt-9 border-l-4 border-amber-400 bg-white/[0.06] px-5 py-6 sm:mt-11 sm:px-7 sm:py-8">
@@ -170,9 +171,7 @@ export default function About() {
                   “
                 </span>
                 <p className="font-serif text-xl italic leading-8 text-white sm:text-2xl sm:leading-9">
-                  Everybody wants the keys to a beautiful house, but nobody wants
-                  to hear the stories of the people who wrestled with the ground
-                  to make it stand.
+                  Setting  up structures requires commitment and proper planning to realize its fruit.
                 </p>
               </blockquote>
             </div>

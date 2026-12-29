@@ -182,3 +182,6 @@
     border-right-color: var(--border);
   }
 }
+
+.book-page-image { animation: page-flip .45s ease both; }
+@keyframes page-flip { from { opacity: .2; transform: perspective(900px) rotateY(-12deg) translateX(2rem); } to { opacity: 1; transform: perspective(900px) rotateY(0) translateX(0); } }

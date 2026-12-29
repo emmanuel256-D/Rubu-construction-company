@@ -1,33 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 @import 'tailwindcss';
 
-.holiday-card {
-  max-width: 52rem;
-  animation: holiday-arrive 900ms ease-out both, holiday-float 6s ease-in-out 900ms infinite;
-  transform-origin: center;
-}
+:root { font-family: 'DM Sans', system-ui, sans-serif; }
+h1, h2, h3, h4, .font-serif { font-family: 'Space Grotesk', system-ui, sans-serif; }
 
-.holiday-sparkles {
-  background-image: radial-gradient(circle, rgb(251 191 36 / 0.85) 1px, transparent 2px), radial-gradient(circle, rgb(255 255 255 / 0.55) 1px, transparent 2px);
-  background-position: 0 0, 24px 30px;
-  background-size: 58px 58px, 83px 83px;
-  animation: holiday-twinkle 5s linear infinite;
-}
-
-@keyframes holiday-arrive {
-  from { opacity: 0; transform: translateY(18px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes holiday-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
-}
-
-@keyframes holiday-twinkle {
-  to { background-position: 58px 58px, 107px 113px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .holiday-card,
-  .holiday-sparkles { animation: none; }
-}

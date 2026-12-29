@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import CompanyLogo from "../images/logo 3.jpeg";
+import CompanyLogo from "../images/logo.jpg";
 
 const links = [
   { name: "Home", path: "/" },
@@ -29,7 +29,7 @@ export default function Navbar() {
           <img
             src={CompanyLogo}
             alt="Rubu Construction — Building ideas to reality"
-            className="h-12 w-[6.5rem] rounded-md bg-white object-cover object-center shadow-sm"
+            className="h-[4.25rem] w-[9.75rem] rounded-xl border-2 border-amber-400/70 bg-white object-contain object-center p-2 shadow-[0_4px_18px_rgba(0,0,0,0.28)]"
           />
         </Link>
 

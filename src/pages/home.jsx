@@ -1,5 +1,5 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import ChristmasGreeting from '../images/rubu xmas2.png'
 import HeroPhoto from "../images/20.jpeg";
 import AboutPhoto from "../images/17.jpeg";
 import CompletedHome from "../images/24.jpeg";
@@ -56,33 +56,53 @@ const services = [
 },
 ];
 
+function RubuAssistant() {
+  const [open, setOpen] = useState(false);
+  const [question, setQuestion] = useState("");
+  const [fallbackIndex, setFallbackIndex] = useState(0);
+  const [messages, setMessages] = useState([{ from: "bot", text: "Hello! I’m Rubu Assistant. What construction help do you need today?" }]);
+  const options = [
+    { label: "Build a house", reply: "We can help with residential construction, plans, quantities and project consultation. Would you like to speak with the team?", contact: true },
+    { label: "Get a quotation", reply: "For an accurate quotation or Bill of Quantities, our team needs your drawings and project details. Please call or WhatsApp us.", contact: true },
+    { label: "Renovation or welding", reply: "We handle renovations, remodeling, gates, grills and custom metalwork. Share a photo or brief description with our team.", contact: true },
+    { label: "See your projects", reply: "You can explore our house, bridge and structural drawing projects on the Projects page.", link: "/projects" },
+  ];
+  const choose = (option) => setMessages((current) => [...current, { from: "user", text: option.label }, { from: "bot", text: option.reply, contact: option.contact, link: option.link }]);
+  const answerQuestion = (event) => {
+    event.preventDefault();
+    const questionText = question.trim();
+    if (!questionText) return;
+    const query = questionText.toLowerCase();
+    const fallbackReplies = [
+      "Sorry, at the moment I don’t have a full report for that request. Please text us on WhatsApp and our team will guide you.",
+      "I’m sorry, I can’t confirm those details from the website yet. Please call us so we can discuss your project properly.",
+      "That needs a personal review from our construction team. Please email your drawings or details and we will respond.",
+    ];
+    let reply = ""; let contact = false; let link = "";
+    if (query.includes("service") || query.includes("do you") || query.includes("offer")) reply = "Rubu Construction offers general building works, architectural and structural plans, Bills of Quantities, interior design, renovations, project consultation and blueprint printing.";
+    else if (query.includes("price") || query.includes("cost") || query.includes("quote") || query.includes("quantity") || query.includes("boq")) { reply = "For a proper price or Bill of Quantities, we need your drawings, location and project scope. Please call or WhatsApp us with those details."; contact = true; }
+    else if (query.includes("project") || query.includes("bridge") || query.includes("house") || query.includes("drawing")) { reply = "You can view our residential house, bridge and structural drawing projects on the Projects page."; link = "/projects"; }
+    else if (query.includes("renovat") || query.includes("weld") || query.includes("gate") || query.includes("grill")) { reply = "We can help with renovations, remodeling, welding, gates, grills and custom metalwork. Send us a description or photo by WhatsApp."; contact = true; }
+    else if (query.includes("contact") || query.includes("phone") || query.includes("call") || query.includes("email")) { reply = "You can call or WhatsApp us on +254 724 899 484, or email rubuconstructioncompany@gmail.com."; contact = true; }
+    else { reply = fallbackReplies[fallbackIndex]; setFallbackIndex((index) => (index + 1) % fallbackReplies.length); contact = true; }
+    setMessages((current) => [...current, { from: "user", text: questionText }, { from: "bot", text: reply, contact, link }]);
+    setQuestion("");
+  };
+
+  return <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
+    {open && <div className="mb-3 w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+      <div className="bg-slate-950 px-4 py-4 text-white"><div className="flex items-center justify-between"><div><p className="text-xs font-bold uppercase tracking-widest text-amber-400">Rubu Assistant</p><p className="mt-1 text-sm text-slate-300">Quick project guidance</p></div><button onClick={() => setOpen(false)} className="text-2xl leading-none text-slate-300" aria-label="Close assistant">×</button></div></div>
+      <div className="max-h-72 space-y-3 overflow-y-auto p-4">{messages.map((message, index) => <div key={`${message.text}-${index}`} className={message.from === "user" ? "ml-8 rounded-xl bg-amber-100 px-3 py-2 text-sm text-slate-800" : "mr-4 rounded-xl bg-slate-100 px-3 py-2 text-sm leading-6 text-slate-700"}>{message.text}{message.contact && <div className="mt-3 flex flex-wrap gap-2"><a href="tel:+254724899484" className="rounded-lg bg-slate-950 px-3 py-2 text-xs font-bold text-white">Call us</a><a href="https://wa.me/254724899484" target="_blank" rel="noreferrer" className="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white">Text / WhatsApp</a><a href="mailto:rubuconstructioncompany@gmail.com" className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700">Email</a></div>}{message.link && <Link to={message.link} className="mt-2 inline-block font-bold text-amber-700">Open projects →</Link>}</div>)}</div>
+      <div className="border-t border-slate-200 p-3"><form onSubmit={answerQuestion} className="flex gap-2"><input value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Ask about our services..." className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-amber-500" aria-label="Ask Rubu Assistant a question" /><button type="submit" className="rounded-lg bg-amber-500 px-3 py-2 text-sm font-bold text-slate-950">Ask</button></form><p className="mb-2 mt-3 text-xs font-semibold text-slate-500">Or choose an option:</p><div className="grid grid-cols-2 gap-2">{options.map((option) => <button key={option.label} onClick={() => choose(option)} className="rounded-lg border border-slate-300 px-2 py-2 text-left text-xs font-semibold text-slate-700 transition hover:border-amber-500 hover:bg-amber-50">{option.label}</button>)}</div></div>
+    </div>}
+    <button onClick={() => setOpen((value) => !value)} className="flex items-center gap-2 rounded-full bg-amber-500 px-4 py-3 font-bold text-slate-950 shadow-xl transition hover:bg-amber-400 sm:px-5" aria-label="Open Rubu Assistant"><span className="text-lg">✦</span><span className="hidden sm:inline">Ask Rubu Assistant</span><span className="sm:hidden">Help</span></button>
+  </div>;
+}
+
 export default function Home() {
   return (
     <main className="overflow-hidden bg-white text-slate-900">
-      <section className="holiday-greeting relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 px-5 py-12 sm:px-10 sm:py-16" aria-labelledby="holiday-title">
-        <div className="pointer-events-none absolute inset-0 holiday-sparkles" aria-hidden="true" />
-        <div className="relative mx-auto max-w-5xl text-center">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.28em] text-amber-300 sm:text-sm">
-            Season's Greetings
-          </p>
-          <h2 id="holiday-title" className="mb-8 text-3xl font-black tracking-tight text-white sm:mb-10 sm:text-4xl">
-            Merry Christmas <span className="text-amber-300">&amp;</span> Happy New Year
-          </h2>
-          <img
-            src={ChristmasGreeting}
-            alt="A Christmas card with festive lights and ornaments, wishing you a season full of light and laughter, from the Rubu Construction Team."
-            className="holiday-card mx-auto block w-full rounded-2xl border-4 border-white/90 shadow-2xl ring-1 ring-amber-300/50"
-            fetchPriority="high"
-          />
-          <p className="mx-auto mt-7 max-w-2xl text-base leading-7 text-emerald-50 sm:text-lg sm:leading-8">
-            Thank you for trusting Rubu Construction. Wishing you and your loved ones a joyful Christmas and a bright New Year.
-          </p>
-          <p className="mt-4 text-sm font-semibold tracking-wide text-amber-300">
-            With warm wishes, the Rubu Construction Team
-          </p>
-        </div>
-      </section>
-      
+      <RubuAssistant />
       <section className="relative flex min-h-[650px] items-center bg-slate-950">
         <img
           src={HeroPhoto}
