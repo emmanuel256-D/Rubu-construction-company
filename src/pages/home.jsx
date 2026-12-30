@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import HeroPhoto from "../images/20.jpeg";
-import AboutPhoto from "../images/17.jpeg";
+import AboutPhoto from "../images/23.jpeg";
 import CompletedHome from "../images/24.jpeg";
 import WeldingPhoto from "../images/welding.jpeg";
 import CommercialSite from "../images/construct.jpg";
+import Renovative from '../images/14.jpeg';
 
 const features = [
   {
@@ -46,7 +47,7 @@ const services = [
     number: "03",
     title: "Renovations & Remodeling",
     text: "Upgrade existing spaces with practical improvements and a fresh, modern finish.",
-    image: AboutPhoto,
+    image: Renovative,
   },
   {
   number: "04",
