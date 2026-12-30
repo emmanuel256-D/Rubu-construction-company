@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import CompanyLogo from "../images/logo.jpg";
+import CompanyLogo from "../images/logo 2.jpeg";
 
 const links = [
   { name: "Home", path: "/" },
@@ -26,11 +26,13 @@ export default function Navbar() {
           onClick={() => setMenuOpen(false)}
           className="flex items-center gap-3"
         >
+          <span className="site-logo">
           <img
             src={CompanyLogo}
             alt="Rubu Construction — Building ideas to reality"
-            className="h-[4.25rem] w-[9.75rem] rounded-xl border-2 border-amber-400/70 bg-white object-contain object-center p-2 shadow-[0_4px_18px_rgba(0,0,0,0.28)]"
+            className="h-10 w-32 rounded-lg border border-white/40 bg-white/95 object-contain object-center p-1 shadow-sm sm:h-11 sm:w-36"
           />
+          </span>
         </Link>
 
         <div className="hidden items-center gap-8 md:flex">

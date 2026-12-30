@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import CompanyLogo from "../images/logo.jpg";
+import CompanyLogo from "../images/logo 2.jpeg";
 
 export default function Footer() {
   return (
